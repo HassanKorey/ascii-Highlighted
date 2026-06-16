@@ -103,30 +103,40 @@ func main() {
 
 func drawAscii(words []string, content []string, colored []bool, codes string) string{
 
+	globalIdx := 0
 	output := ""
-	for _, word := range words {
+	for i, word := range words {
 
 		if word == "" {
 			fmt.Println()
+			globalIdx++
 			continue
 		}
 
 		for row := 0; row < 8; row++ {
 
-			for i, char := range word {
+			currentLnIdx := globalIdx
+			for _, char := range word {
 				start := 1 + (int(char)-32)*9
 				output = content[start+row]
-				if colored[i] == true {
+				if colored[currentLnIdx] == true {
 					output = codes + output + AnsiCodes["reset"]
 					fmt.Printf("%s", output)
 				} else {
 					output = content[start+row]
 					fmt.Printf("%s", output)
 				}
+				currentLnIdx++
 			}
+			
 			fmt.Println()
 		}
 
+		globalIdx += len(word)
+
+		if i < len(word)-1{
+			globalIdx++
+		}
 	}
 	// fmt.Print(AnsiCodes["reset"])
 
